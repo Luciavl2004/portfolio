@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&display=swap" rel="stylesheet">
+
+   
+    <link rel="stylesheet" href="lightbox2-2.11.3/dist/css/lightbox.css">
+    <link rel="stylesheet" href="skippr-master/dist/skippr.css">
+
+    <title>Lucía Velázquez - Portfolio</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #131026;
+            color: #E8DDE5;
+            font-family: "Quicksand", sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .menu {
+            width: 90%;
+            min-height: 75px;
+            position: fixed;
+            top: 20px;
+            left: 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 35px;
+            background-color: rgba(19, 16, 38, 0.94);
+            border: 1px solid rgba(232, 221, 229, 0.15);
+            border-radius: 50px;
+            z-index: 10;
+        }
+
+        .menu a {
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: #C9A6C4;
+        }
+
+        .menu-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 45px;
+        }
+
+        .menu .logo {
+            padding: 8px 18px;
+            background-color: #C9A6C4;
+            color: #131026;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-radius: 12px;
+        }
+
+        .menu .logo:hover {
+            background-color: #E8DDE5;
+            color: #131026;
+        }
+
+        header {
+            width: 100%;
+            height: 100vh;
+            min-height: 550px;
+            position: relative;
+        }
+
+        header img,
+        header iframe,
+        header video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+            object-fit: cover;
+        }
+
+        .header-text {
+            position: absolute;
+            top: 0;
+            right: 7%;
+            width: 60%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .header-text h1 {
+            font-size: 89px;
+            line-height: 1.2;
+            font-weight: 700;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+            color: rgba(19, 16, 38);
+        }
+
+        .header-text p {
+            margin-top: 18px;
+            font-size: 35px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            color: rgba(19, 16, 38);
+        }
+
+        .marquee {
+            --mh: 56px;
+            --mgap: 40px;
+            width: 100%;
+            overflow: hidden;
+            padding: 12px 0;
+            background-color: #131026;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll var(--dur, 40s) linear infinite;
+        }
+
+        .marquee-group {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        .marquee-group img {
+            height: var(--mh);
+            width: auto;
+            display: block;
+            flex-shrink: 0;
+            margin-right: var(--mgap);
+            user-select: none;
+        }
+
+        @keyframes marquee-scroll {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-track {
+                animation: none;
+            }
+        }
+
+        .showreel-about {
+            width: 100%;
+            padding-bottom: 60px;
+            overflow-x: clip; 
+            background-image: url("Images/fondopagina.jpg");
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(19, 16, 38, 0.88);
+            background-blend-mode: multiply;
+        }
+
+        .showreel {
+            width: 100%;
+            padding: 90px 8%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .showreel img,
+        .showreel iframe {
+            width: 100%;
+            max-width: 1100px;
+            height: 520px;
+            display: block;
+            border: none;
+            border-radius: 18px;
+        }
+
+        .showreel a {
+            display: inline-block;
+            padding: 18px 50px;
+            background-color: #C9A6C4;
+            color: #131026;
+            border: 2px solid #C9A6C4;
+            border-radius: 40px;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 20px rgba(201, 166, 196, 0.35);
+            transition: background-color 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .showreel a:hover {
+            background-color: #E8DDE5;
+            border-color: #E8DDE5;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px rgba(201, 166, 196, 0.5);
+        }
+
+        .flor {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            object-fit: contain;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+            z-index: 2;
+        }
+
+        .flor-1 {
+            top: -176px;
+            left: -40px;
+            transform: rotate(-8deg);
+        }
+
+        .flor-2 {
+            top: -176px;
+            right: -40px;
+            transform: rotate(7deg);
+        }
+
+        .flor-3 {
+            bottom: -275px;
+            right: 6%;
+            transform: rotate(-5deg);
+        }
+
+        .flor-4,
+        .flor-5 {
+            width: 130px;
+            height: 130px;
+        }
+
+        .flor-4 {
+            top: 52%;
+            left: -75px;
+            transform: rotate(-10deg);
+        }
+
+        .flor-5 {
+            top: 36%;
+            right: -75px;
+            transform: rotate(9deg);
+        }
+
+        #about {
+            position: relative;
+            width: 84%;
+            max-width: 1150px;
+            margin: 40px auto 150px auto;
+            padding: 65px;
+            background-color: #E8DDE5;
+            color: #131026;
+            border-radius: 20px;
+        }
+
+        #about h2,
+        .my-work h2 {
+            font-family: "Beth Ellen", cursive;
+            font-size: 38px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        #about h2 {
+            margin-bottom: 35px;
+        }
+
+        .about-text {
+            max-width: 850px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .iconos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin: 45px 0 60px 0;
+        }
+
+        .iconos img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .experiencias-titulo {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .experiencias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .experiencia {
+            flex: 1;
+            min-width: 220px;
+            padding: 25px;
+            background-color: rgba(19, 16, 38, 0.07);
+            border-radius: 12px;
+        }
+
+        .experiencia h4 {
+            font-size: 17px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .experiencia p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .experiencia .lugar {
+            font-weight: 700;
+            opacity: 0.7;
+        }
+
+        .my-work {
+            width: 100%;
+            padding: 100px 8% 120px 8%;
+            background-color: #1A1730;
+        }
+
+        .my-work h2 {
+            color: #E8DDE5;
+            margin-bottom: 20px;
+        }
+
+        .work-intro {
+            max-width: 700px;
+            margin: 0 auto 65px auto;
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.7;
+            color: rgba(232, 221, 229, 0.75);
+        }
+
+        .proyectos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 35px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .proyecto {
+            width: 48%;
+            padding: 22px;
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(232, 221, 229, 0.12);
+            border-radius: 15px;
+        }
+
+        .proyecto img,
+        .proyecto iframe {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background-color: rgba(0, 0, 0, 0.12);
+            border-radius: 9px;
+            display: block;
+            border: none;
+        }
+
+        .proyecto-vertical img,
+        .proyecto-vertical iframe {
+            width: 100%;
+            max-width: 236px;
+            aspect-ratio: 9 / 16;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            object-fit: cover;
+        }
+
+        .proyecto h3 {
+            font-size: 21px;
+            margin: 20px 5px 10px 5px;
+        }
+
+        .proyecto p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0 5px 10px 5px;
+            color: rgba(232, 221, 229, 0.78);
+        }
+
+        .proyecto-destacado {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            padding: 28px;
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(232, 221, 229, 0.12);
+            border-radius: 15px;
+        }
+
+        .proyecto-destacado img,
+        .proyecto-destacado iframe {
+            width: 48%;
+            height: 350px;
+            object-fit: contain;
+            background-color: rgba(0, 0, 0, 0.12);
+            border-radius: 9px;
+            display: block;
+            border: none;
+        }
+
+        /* Vídeo más alargado (2D Animation): cambia 21 / 9 si tu vídeo tiene otra proporción */
+        .proyecto-ancho iframe {
+            height: auto;
+            aspect-ratio: 21 / 9;
+        }
+
+        .slider-3d {
+            position: relative;
+            width: 48%;
+            height: 350px;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        #slider-3d > div {
+            background-size: cover;
+            background-position: center;
+        }
+
+        #slider-3d a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .proyecto-info {
+            width: 52%;
+        }
+
+        .proyecto-info h3 {
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .proyecto-info p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 14px;
+            color: rgba(232, 221, 229, 0.78);
+        }
+
+        .ripples {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            margin: -60px 0;
+            background-color: #1A1730;
+        }
+
+        .ripples img {
+            height: 320px;
+            width: auto;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+        }
+
+        .galeria-marco {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            margin: 0 auto 60px auto;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #slider-galeria a {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .galeria a {
+            width: 30%;
+            display: block;
+        }
+
+        .galeria img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border: 1px solid rgba(232, 221, 229, 0.12);
+            border-radius: 9px;
+            display: block;
+        }
+
+        footer {
+            width: 100%;
+            min-height: 190px;
+            padding: 45px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            background-image: url("Images/fondopagina.jpg");
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(19, 16, 38, 0.88);
+            background-blend-mode: multiply;
+            padding-bottom: 90px;
+        }
+
+        .footer-texto {
+            font-family: "Beth Ellen", cursive;
+            font-size: 34px;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .redes img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            transition: opacity 0.3s;
+        }
+
+        .redes img:hover {
+            opacity: 0.65;
+        }
+
+        @media (max-width: 900px) {
+            .header-text {
+                right: 3%;
+                width: 55%;
+            }
+
+            .header-text h1 {
+                font-size: 40px;
+            }
+
+            .header-text p {
+                font-size: 18px;
+            }
+
+            header {
+                height: auto;
+                min-height: 0;
+            }
+
+            header img,
+            header iframe,
+            header video {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 9;
+                display: block;
+                object-fit: contain;
+            }
+            .menu {
+                width: 94%;
+                left: 3%;
+                padding: 15px 20px;
+            }
+
+            .menu-links {
+                gap: 10px 22px;
+            }
+
+            .menu a {
+                font-size: 14px;
+            }
+
+            .menu .logo {
+                padding: 7px 14px;
+                font-size: 17px;
+            }
+
+            .showreel {
+                padding: 65px 5%;
+            }
+
+            .showreel img,
+            .showreel iframe {
+                height: 380px;
+            }
+
+            #about {
+                width: 90%;
+                margin-top: 70px;
+                padding: 45px 35px;
+            }
+
+            .flor {
+                width: 190px;
+                height: 190px;
+            }
+
+            .flor-1 {
+                top: -115px;
+                left: -15px;
+            }
+
+            .flor-2 {
+                top: -115px;
+                right: -15px;
+            }
+
+            .flor-3 {
+                bottom: -160px;
+            }
+
+            .flor-4,
+            .flor-5 {
+                width: 62px;
+                height: 62px;
+            }
+
+            .flor-4 {
+                left: -29px;
+            }
+
+            .flor-5 {
+                right: -29px;
+            }
+
+            .marquee {
+                --mh: 46px;
+                --mgap: 32px;
+            }
+
+            .ripples {
+                margin: -40px 0;
+            }
+
+            .ripples img {
+                height: 220px;
+            }
+
+            .galeria-marco {
+                height: 320px;
+                margin-bottom: 45px;
+            }
+
+            .galeria {
+                gap: 20px;
+            }
+
+            .footer-texto {
+                font-size: 28px;
+            }
+
+            .proyectos {
+                gap: 25px;
+            }
+
+            .proyecto {
+                width: 47%;
+            }
+
+            .proyecto-destacado {
+                gap: 25px;
+                padding: 22px;
+            }
+
+            .proyecto-destacado img,
+            .proyecto-destacado iframe {
+                width: 45%;
+                height: 300px;
+            }
+
+            .slider-3d {
+                width: 45%;
+                height: 300px;
+            }
+
+            .proyecto-ancho iframe {
+                height: auto;
+            }
+
+            .proyecto-info {
+                width: 48%;
+            }
+
+            .my-work {
+                padding: 75px 5%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-text {
+                right: 2%;
+                width: 58%;
+                padding: 10px;
+            }
+
+            .header-text h1 {
+                font-size: 24px;
+            }
+
+            .header-text p {
+                font-size: 14px;
+                margin-top: 10px;
+            }
+
+            .menu {
+                width: 94%;
+                left: 3%;
+                top: 10px;
+                min-height: 0;
+                justify-content: center;
+                gap: 10px;
+                padding: 12px 15px;
+                border-radius: 25px;
+            }
+
+            .menu-links {
+                gap: 8px 16px;
+            }
+
+            .menu a {
+                font-size: 12px;
+            }
+
+            .menu .logo {
+                padding: 5px 12px;
+                font-size: 15px;
+                border-radius: 8px;
+            }
+
+            .showreel {
+                padding: 45px 5%;
+                gap: 22px;
+            }
+
+            .showreel img,
+            .showreel iframe {
+                height: 220px;
+            }
+
+            .showreel a {
+                font-size: 17px;
+                padding: 14px 36px;
+            }
+
+            #about {
+                width: 92%;
+                margin: 70px auto 70px auto;
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+
+            .flor {
+                width: 140px;
+                height: 140px;
+            }
+
+            .flor-1 {
+                top: -100px;
+                left: -8px;
+            }
+
+            .flor-2 {
+                top: -100px;
+                right: -8px;
+            }
+
+            .flor-3 {
+                bottom: -118px;
+            }
+
+            .flor-4,
+            .flor-5 {
+                display: none;
+            }
+
+            .marquee {
+                --mh: 38px;
+                --mgap: 24px;
+                padding: 10px 0;
+            }
+
+            .ripples {
+                margin: -30px 0;
+            }
+
+            .ripples img {
+                height: 160px;
+            }
+
+            .galeria-marco {
+                height: 220px;
+                margin-bottom: 30px;
+                border-radius: 10px;
+            }
+
+            .galeria {
+                gap: 12px;
+            }
+
+            .galeria a {
+                width: 47%;
+            }
+
+            .footer-texto {
+                font-size: 22px;
+            }
+
+            #about h2,
+            .my-work h2 {
+                font-size: 27px;
+            }
+
+            #about h2 {
+                margin-bottom: 25px;
+            }
+
+            .about-text h3,
+            .experiencias-titulo {
+                font-size: 21px;
+            }
+
+            .about-text p {
+                font-size: 16px;
+                line-height: 1.7;
+            }
+
+            .iconos {
+                gap: 22px;
+                margin: 35px 0 45px 0;
+            }
+
+            .iconos img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .experiencias {
+                flex-direction: column;
+            }
+
+            .experiencia {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .my-work {
+                padding: 55px 5% 70px 5%;
+            }
+
+            .work-intro {
+                font-size: 15px;
+                margin-bottom: 40px;
+            }
+
+            .proyectos {
+                flex-direction: column;
+                gap: 22px;
+            }
+
+            .proyecto {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .proyecto img,
+            .proyecto iframe {
+                height: 230px;
+            }
+
+            .proyecto-vertical img,
+            .proyecto-vertical iframe {
+                max-width: 169px;
+            }
+
+            .proyecto h3 {
+                font-size: 19px;
+                margin: 16px 5px 8px 5px;
+            }
+
+            .proyecto p {
+                font-size: 15px;
+            }
+
+            .proyecto-destacado {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+                padding: 16px;
+            }
+
+            .proyecto-destacado img,
+            .proyecto-destacado iframe {
+                width: 100%;
+                height: 230px;
+            }
+
+            .slider-3d {
+                width: 100%;
+                height: 230px;
+            }
+
+            .proyecto-ancho iframe {
+                height: auto;
+            }
+
+            .proyecto-info {
+                width: 100%;
+            }
+
+            .proyecto-info h3 {
+                font-size: 20px;
+                margin-bottom: 12px;
+            }
+
+            .proyecto-info p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            footer {
+                min-height: 150px;
+                padding: 35px 20px;
+                padding-bottom: 70px;
+            }
+
+            .redes {
+                gap: 30px;
+            }
+
+            .redes img {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header id="intro">
+        <video src="Images/fondo portfolio.mp4" autoplay muted loop playsinline></video>
+        <div class="header-text">
+            <h1>Hi, I'm Lucía Velázquez / lu.poly3D</h1>
+            <p>3D/2D Animator &amp; Graphic Designer</p>
+        </div>
+
+        <nav class="menu">
+            <a class="logo" href="#intro">lu.poly3D</a>
+
+            <div class="menu-links">
+                <a href="#intro">Intro</a>
+                <a href="#portfolio">My Work</a>
+                <a href="#physics">3D Physics</a>
+                <a href="#about">About me</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="marquee" aria-hidden="true" data-src="Images/Sushiseparador.png" data-speed="70">
+        <div class="marquee-track"></div>
+    </div>
+
+    <div class="showreel-about">
+
+    <section class="showreel">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/jBG6hAW5Di8?si=bJudJQGILUK6QbMl" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a href="#portfolio">See my work</a>
+    </section>
+
+    <section id="about">
+        <img class="flor flor-1" src="Images/flor1.png" alt="">
+        <img class="flor flor-2" src="Images/flor2.png" alt="">
+        <img class="flor flor-3" src="Images/flor3.png" alt="">
+        <img class="flor flor-4" src="Images/flor3.png" alt="">
+        <img class="flor flor-5" src="Images/flor1.png" alt="">
+
+        <h2>About me</h2>
+
+        <div class="about-text">
+            <h3>Who am I?</h3>
+            <p>
+                My name is Lucía Velázquez López, a multimedia creator from Málaga, Spain.
+                I am currently studying 3D Animation, Games, and Interactive Environments
+                in Seville. In 2025, I graduated with a two-year degree in Advertising
+                Graphics from the Cádiz Art School.
+            </p>
+        </div>
+
+        <div class="iconos">
+            <img src="Images/photoshop.webp" alt="Photoshop">
+            <img src="Images/illustrator.webp" alt="Illustrator">
+            <img src="Images/after effects.webp" alt="After Effects">
+            <img src="Images/premiere.webp" alt="Premiere Pro">
+            <img src="Images/blender.webp" alt="Blender">
+        </div>
+
+        <h3 class="experiencias-titulo">Experience</h3>
+
+        <div class="experiencias">
+            <div class="experiencia">
+                <h4>3D Artist & Animator Intern | The Game Kitchen</h4>
+                <p class="lugar">Remote | Seville, Spain</p>
+                <p>Developed a game character prototype, handling the full 3D character pipeline, including modeling, topology, texturing, rigging and animation.</p>
+            </div>
+
+            <div class="experiencia">
+                <h4>Social Media Content Creator & Game Tester Intern | Enthariel Games</h4>
+                <p class="lugar">Remote | Seville, Spain</p>
+                <p>Created visual and multimedia content for social media and conducted game testing and quality assurance.</p>
+            </div>
+
+            <div class="experiencia">
+                <h4>Graphic Designer & Motion Animator Intern | IDESO</h4>
+                <p class="lugar">On-site | Cádiz, Spain</p>
+                <p>Created 2D character animations, motion graphics and educational videos, as well as informative posters.</p>
+            </div>
+        </div>
+    </section>
+
+    </div>
+
+    <section id="portfolio" class="my-work">
+        <h2>Selected Work</h2>
+        <p class="work-intro">
+            A selection of projects across 3D, animation and graphic design.
+            Each project combines my two areas of study to create colorful, memorable and proffessional animations.
+        </p>
+
+        <div class="proyectos">
+
+            <article class="proyecto-destacado">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/-YNePFQ5rqw?si=jO1uciA7OT2oBWAn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>3D Animation Project</h3>
+                    <p>
+                        This 3D animation is made with Blender 3D. It shows a scene where a goddess performs a final dance before being executed in a final judgement scene. The environment was designed as a magical-divine Egyptian temple, creating the perfect setting for the characters.
+                    </p>
+                    <p><strong>Tools:</strong> Blender</p>
+                </div>
+            </article>
+
+            <article class="proyecto">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/uLtqOsSRCJI?si=aRxRvwxIQorTxhkX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h3>Shape keys animation</h3>
+                <p>
+                    For this project, I handled 3D modelling, topology, coloring, rigging and animation.
+                    It is a video game character prototype based on my own face. I animated the model with Shape Keys in Blender 3D.
+                    It was a guided project completed during my remote internship with the indie game studio The Game Kitchen. 
+                </p>
+            </article>
+
+            <article class="proyecto">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Fv_jsCDL2MM?si=7lr7UMSjAKCOP_EU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h3>3D animation</h3>
+                <p>
+                    This project shows an imitation of the famous Pixar lamp, but made with my name. 
+                </p>
+            </article>
+
+            <article class="proyecto-destacado">
+                <div class="slider-3d">
+                    <div id="slider-3d">
+                        <div style="background-image: url('Images/3d3.jpg')">
+                            <a href="Images/3d3.jpg" data-lightbox="3d" data-title="3D character"></a>
+                        </div>
+                        <div style="background-image: url('Images/3d32.jpg')">
+                            <a href="Images/3d32.jpg" data-lightbox="3d" data-title="3D character"></a>
+                        </div>
+                        <div style="background-image: url('Images/giro1.jpg')">
+                            <a href="Images/giro1.jpg" data-lightbox="3d" data-title="3D character"></a>
+                        </div>
+                        <div style="background-image: url('Images/giro2.jpg')">
+                            <a href="Images/giro2.jpg" data-lightbox="3d" data-title="3D character"></a>
+                        </div>
+                        <div style="background-image: url('Images/giro3.jpg')">
+                            <a href="Images/giro3.jpg" data-lightbox="3d" data-title="3D character"></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="proyecto-info">
+                    <h3>3D character modelling and texturing</h3>
+                    <p>
+                        This character is based in the ocean. It has quite a variety of textures, made with nodes. 
+                    </p>
+                    <p><strong>Tools:</strong> Blender</p>
+                </div>
+            </article>
+
+            <article class="proyecto-destacado">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/6J82TetXprQ?si=TBD2bi0gqaq88HxT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>Stop Motion</h3>
+                    <p>
+                        A stop motion animation that tells the story of a girl who has been creative since she was little.
+                    </p>
+                </div>
+            </article>
+
+            <article class="proyecto proyecto-vertical">
+                <iframe src="https://youtube.com/embed/YaEoiicbx1w?si=7eb_cCNjpPpgALDO"
+                        title="Proyecto vertical"
+                        frameborder="0"
+                        allowfullscreen>
+                </iframe>
+                <h3>Motion Graphics - Spec Ad</h3>
+                <p>
+                    This is a spec ad for an Asian food chain called Sushisom. I thought it would be a great idea to create it for a sushi restaurant, since I wanted to make a colorful, dynamic animation, and realized that the sushi-making proccess would be the perfect way to bring it to life.
+                </p>
+            </article>
+
+            <article class="proyecto proyecto-vertical">
+                <iframe src="https://youtube.com/embed/eDJWw08LxxY?si=XcfnQKdZ2Xne4rHp"
+                        title="Proyecto vertical"
+                        frameborder="0"
+                        allowfullscreen>
+                </iframe>
+                <h3>Motion Graphics - Myself</h3>
+                <p>
+                    I created this animation as a personal project because I wanted to represent myself. Bougainvillea is one of my favourite flowers, so I chose to incorporate it. Since the song is called "Bugambilia", I thought it would be the perfect background track.
+                </p>
+            </article>
+
+            <article class="proyecto-destacado">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/EN8TcGZLnDE?si=UrOYWhM9rMta85zV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>Motion Graphics - Kinetic Tipography</h3>
+                    <p>
+                        My latest project, wich resulted in a magnificent animation of text and elements. Since the song came out in the 2000s, I wanted that era to be the overall aesthetic of the video. 
+                        It is an animation based on scrapbooking, styled to resemble 2D stop motion, with textures applied to the text and backgrounds that reinforce this aesthetic.
+                    </p>
+                    <p><strong>Tools:</strong> After Effects, Photoshop</p>
+                </div>
+            </article>
+
+            <article class="proyecto-destacado proyecto-ancho">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/XuRKpkbl8OI?si=9SEzfxaH9L-I2McS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>2D Animation, Background texturing</h3>
+                    <p>
+                        Animation made in Photoshop.
+                        It shows the process from the line art to the frame-by-frame animation of a character.
+                    </p>
+                </div>
+            </article>
+
+            <article class="proyecto-destacado">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/W_B3S72gDtU?si=DgKYnD-XCiTRQe9w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>Branding Project</h3>
+                    <p>
+                        A graphic design project focused on visual identity and motion graphics.
+                        This video is part of my final project for Advertising Design degree. This project combined, among other elements, brand creation and visual identity, a brand identity manual, website design and graphic elements such as spec ads and videos.
+                    </p>
+                    <p><strong>Tools:</strong> Adobe Illustrator, Adobe Photoshop</p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <div class="ripples">
+        <img src="Images/stickerripples.png" alt="">
+    </div>
+
+    <section id="physics" class="my-work">
+        <h2>3D Physics</h2>
+        <p class="work-intro">
+            This section showcases a selection of 3D projects made with Blender physics.
+        </p>
+
+        <div class="proyectos">
+            <article class="proyecto">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/0FB_xj5oaVA?si=FniBAXQBK6wGUA8J" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h3>Liquid & realism</h3>
+                <p>
+                    This animation demonstrates the step-by-step preparation of a Bubble Tea. It is a colorful and dynamic project that I completed within 24 hours for an express assignment.
+                    I wanted to achieve the greatest possible realism within the time I had.
+                </p>
+            </article>
+
+            <article class="proyecto">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/9HArAtsQVDM?si=f8u6VdUQlaCclXkf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <h3>Dynamic Paint tool</h3>
+                <p>
+                    This animation was created using the Dynamic Paint tool, applied to the liquid and floating objects to generate realistic waves. This allows the ingredients, like the mushrooms, to react to these waves and float naturally with their movements.
+                </p>
+            </article>
+
+            <article class="proyecto-destacado">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/pEghxvCRSNY?si=YcmFtG9ztcXXvOfX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <div class="proyecto-info">
+                    <h3>Soft Body</h3>
+                    <p>
+                        This animation was made using Soft Body physics. The scene takes place in a kitchen, where some sweets fall onto plates to demonstrate how soft-body physics behaves.
+                    </p>
+                    <p><strong>Tools:</strong> Blender</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="gallery" class="my-work">
+        <h2>Gallery</h2>
+        <p class="work-intro">
+            A selection of proccess, concept art and renders.
+        </p>
+
+        <div class="galeria">
+            <a href="Images/sushi.png" data-lightbox="galeria" data-title="Sushi">
+                <img src="Images/sushi.png" alt="Sushi">
+            </a>
+            <a href="Images/concept-art-copia.jpg" data-lightbox="galeria" data-title="Concept art">
+                <img src="Images/concept-art-copia.jpg" alt="Concept art">
+            </a>
+            <a href="Images/foto-escenario-2png-copia.jpg" data-lightbox="galeria" data-title="Scene">
+                <img src="Images/foto-escenario-2png-copia.jpg" alt="Scene">
+            </a>
+            <a href="Images/foto-ejemplo.jpg" data-lightbox="galeria" data-title="Example photo">
+                <img src="Images/foto-ejemplo.jpg" alt="Example photo">
+            </a>
+            <a href="Images/render-personaje-1-copia.jpg" data-lightbox="galeria" data-title="Character render">
+                <img src="Images/render-personaje-1-copia.jpg" alt="Character render">
+            </a>
+            <a href="Images/batido-1.jpg" data-lightbox="galeria" data-title="Milkshake 1">
+                <img src="Images/batido-1.jpg" alt="Milkshake 1">
+            </a>
+            <a href="Images/batido-2.jpg" data-lightbox="galeria" data-title="Milkshake 2">
+                <img src="Images/batido-2.jpg" alt="Milkshake 2">
+            </a>
+            <a href="Images/bones-blender.jpg" data-lightbox="galeria" data-title="Blender bones">
+                <img src="Images/bones-blender.jpg" alt="Blender bones">
+            </a>
+            <a href="Images/textura.jpg" data-lightbox="galeria" data-title="Texture">
+                <img src="Images/textura.jpg" alt="Texture">
+            </a>
+            <a href="Images/render-diosa.jpg" data-lightbox="galeria" data-title="Goddess render">
+                <img src="Images/render-diosa.jpg" alt="Goddess render">
+            </a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p class="footer-texto">Let’s create something magical together!</p>
+
+        <div class="redes">
+            <a href="https://www.instagram.com/lu.poly3d?evlk=dTBwajUwZ3FtdzQw" target="_blank" rel="noopener noreferrer">
+                <img src="Images/instagram.png" alt="Instagram">
+            </a>
+            <a href="mailto:luciavelazquezlopez2004@gmail.com">
+                <img src="Images/gmail.png" alt="Email">
+            </a>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-2.2.4.js" integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+
+    <script src="lightbox2-2.11.3/dist/js/lightbox.js"></script>
+    <script src="skippr-master/dist/skippr.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#slider-galeria").skippr();
+            $("#slider-3d").skippr();
+        });
+
+        lightbox.option({
+            'alwaysShowNavOnTouchDevices': true,
+            'wrapAround': true,
+            'positionFromTop': 0
+        })
+    </script>
+
+    <script>
+        
+        (function () {
+            var marquee = document.querySelector('.marquee');
+            if (!marquee) return;
+
+            var track = marquee.querySelector('.marquee-track');
+            var src = marquee.getAttribute('data-src');
+            var speed = parseFloat(marquee.getAttribute('data-speed')) || 70; /* px por segundo */
+            var ratio = 0;
+            var timer;
+
+            function build() {
+                if (!ratio) return;
+
+                track.innerHTML = '';
+                var group = document.createElement('div');
+                group.className = 'marquee-group';
+
+                var probe = document.createElement('img');
+                probe.src = src;
+                probe.alt = '';
+                group.appendChild(probe);
+                track.appendChild(group);
+
+                var cs = getComputedStyle(probe);
+                var tile = parseFloat(cs.height) * ratio + parseFloat(cs.marginRight);
+                var count = Math.ceil(window.innerWidth / tile) + 1;
+
+                for (var i = 1; i < count; i++) {
+                    var clone = probe.cloneNode();
+                    group.appendChild(clone);
+                }
+
+                track.appendChild(group.cloneNode(true)); /* segunda copia para el bucle sin saltos */
+                track.style.setProperty('--dur', ((tile * count) / speed) + 's');
+            }
+
+            var img = new Image();
+            img.onload = function () {
+                ratio = img.naturalWidth / img.naturalHeight;
+                build();
+            };
+            img.src = src;
+
+            window.addEventListener('resize', function () {
+                clearTimeout(timer);
+                timer = setTimeout(build, 200);
+            });
+        })();
+    </script>
+
+</body>
+</html>
